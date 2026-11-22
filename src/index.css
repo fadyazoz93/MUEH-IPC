@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    --font-sans: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    direction: rtl;
+    background-color: #f4f7fa;
+    color: #0f172a;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.clinical-grid-bg {
+  background-color: #f4f7fa;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(20, 184, 166, 0.10), transparent 70%),
+    linear-gradient(to right, rgba(15, 118, 110, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 118, 110, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.clinical-card-chamfer {
+  clip-path: polygon(
+    0 22px,
+    22px 0,
+    100% 0,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%
+  );
+}
+
+.clinical-card-chamfer-inner {
+  clip-path: polygon(
+    0 21px,
+    21px 0,
+    100% 0,
+    100% calc(100% - 21px),
+    calc(100% - 21px) 100%,
+    0 100%
+  );
+}
+
+.clinical-icon-chamfer {
+  clip-path: polygon(
+    0 13px,
+    13px 0,
+    100% 0,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    0 100%
+  );
+}
+
+.clinical-icon-chamfer-inner {
+  clip-path: polygon(
+    0 12px,
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%
+  );
+}
+
+@keyframes scan-beam {
+  0%, 100% {
+    transform: translateY(-9px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(9px);
+    opacity: 1;
+  }
+}
+
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes droplet-float {
+  0%, 100% {
+    transform: translateY(1.5px) scale(0.97);
+  }
+  50% {
+    transform: translateY(-3.5px) scale(1.03);
+  }
+}
+
+@keyframes ripple-expand {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-line {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleX(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.08);
+  }
+}
+
+.animate-scan-beam {
+  animation: scan-beam 2.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-orbit-slow {
+  transform-origin: center;
+  animation: orbit-slow 6.5s linear infinite;
+}
+
+.animate-orbit-reverse {
+  transform-origin: center;
+  animation: orbit-reverse 9s linear infinite;
+}
+
+.animate-droplet-float {
+  transform-origin: center;
+  animation: droplet-float 2.1s ease-in-out infinite;
+}
+
+.animate-ripple-expand {
+  transform-origin: center;
+  animation: ripple-expand 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ripple-expand-delayed {
+  transform-origin: center;
+  animation: ripple-expand 2s cubic-bezier(0.16, 1, 0.3, 1) 1s infinite;
+}
+
+.animate-pulse-line {
+  transform-origin: center;
+  animation: pulse-line 1.8s ease-in-out infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

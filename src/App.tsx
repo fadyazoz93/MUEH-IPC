@@ -7,8 +7,9 @@ type AppCardId =
   | 'ipc-training'
   | 'ipc-hhc'
   | 'ipc-ssi'
-  | 'ipc-kpi'
-  | 'ipc-vaccination';
+  | 'ipc-assessment'
+  | 'ipc-vaccination'
+  | 'ipc-kpis';
 
 interface PortalAppItem {
   id: AppCardId;
@@ -57,13 +58,13 @@ const PORTAL_APPS: PortalAppItem[] = [
     url: 'https://mueh-ipc-ssi.vercel.app/',
   },
   {
-    id: 'ipc-kpi',
+    id: 'ipc-assessment',
     indexLabel: '05',
-    categoryLabel: 'قياس الجودة والامتثال',
+    categoryLabel: 'تقييم الأداء والالتزام',
     title: 'التقييمات الدورية',
     description:
-      'متابعة وتحليل التقييمات الدورية لمكافحة العدوى ومقارنة نسب الامتثال بالمعايير المستهدفة.',
-    url: 'https://mueh-ipc-kpi.vercel.app/',
+      'متابعة وتنفيذ التقييمات الدورية للكوادر والأقسام لقياس مدى الالتزام بسياسات مكافحة العدوى.',
+    url: 'https://mueh-ipc-assessment.vercel.app/',
   },
   {
     id: 'ipc-vaccination',
@@ -73,6 +74,15 @@ const PORTAL_APPS: PortalAppItem[] = [
     description:
       'متابعة سجلات التطعيمات الوقائية للكوادر الطبية والتمريضية ومواعيد الجرعات التنشيطية الدورية.',
     url: 'https://mueh-ipc-vaccination.vercel.app/',
+  },
+  {
+    id: 'ipc-kpis',
+    indexLabel: '07',
+    categoryLabel: 'قياس الجودة والامتثال',
+    title: 'مؤشرات الأداء',
+    description:
+      'متابعة وتحليل مؤشرات الأداء الرئيسية لمكافحة العدوى ومقارنة نسب الامتثال بالمعايير المستهدفة.',
+    url: 'https://mueh-ipc-kpis.vercel.app/',
   },
 ];
 
@@ -341,7 +351,54 @@ function CardAnimatedIcon({ id }: { id: AppCardId }) {
     );
   }
 
-  if (id === 'ipc-kpi') {
+  if (id === 'ipc-assessment') {
+    return (
+      <svg viewBox="0 0 40 40" className="w-10 h-10" fill="none" aria-hidden="true">
+        <g className="animate-orbit-slow">
+          <circle
+            cx="20"
+            cy="20"
+            r="16"
+            stroke="#06B6D4"
+            strokeWidth="1.9"
+            strokeDasharray="6 6"
+            strokeLinecap="round"
+          />
+          <circle cx="36" cy="20" r="2.2" fill="#06B6D4" />
+        </g>
+        <polygon
+          points="20,7 31,13.5 31,26.5 20,33 9,26.5 9,13.5"
+          fill="#0F766E"
+          fillOpacity="0.1"
+          stroke="#0F766E"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <g className="animate-scan-beam">
+          <line
+            x1="12"
+            y1="20"
+            x2="28"
+            y2="20"
+            stroke="#06B6D4"
+            strokeWidth="2"
+            strokeOpacity="0.6"
+            strokeLinecap="round"
+          />
+        </g>
+        <path
+          d="M14.5 20.5L18.2 24.2L26 16"
+          stroke="#0F766E"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="animate-pulse-line"
+        />
+      </svg>
+    );
+  }
+
+  if (id === 'ipc-kpis') {
     return (
       <svg viewBox="0 0 40 40" className="w-10 h-10" fill="none" aria-hidden="true">
         <path
@@ -524,7 +581,7 @@ export default function App() {
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
               منصة دخول مركزي للكوادر الطبية والإدارية للوصول المباشر إلى تقارير المرور،
               البرنامج التدريبي، إحصائية غسيل الأيدي، تقصى عدوى الموضع الجراحي، التقييمات الدورية،
-              وبرنامج التطعيمات.
+              برنامج التطعيمات، ومؤشرات الأداء.
             </p>
           </div>
 
@@ -616,7 +673,15 @@ export default function App() {
                       <circle cx="60" cy="60" r="5" stroke="currentColor" strokeWidth="1.4" />
                     </>
                   )}
-                  {app.id === 'ipc-kpi' && (
+                  {app.id === 'ipc-assessment' && (
+                    <>
+                      <polygon points="60,18 96,60 60,102 24,60" stroke="currentColor" strokeWidth="1" />
+                      <polygon points="60,32 82,60 60,88 38,60" stroke="currentColor" strokeWidth="0.85" />
+                      <path d="M60 18V102M24 60H96" stroke="currentColor" strokeWidth="0.7" strokeDasharray="3 3" />
+                      <path d="M51 60L57.5 66.5L70 53" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </>
+                  )}
+                  {app.id === 'ipc-kpis' && (
                     <>
                       <path d="M22 92H98M22 24V92" stroke="currentColor" strokeWidth="1" />
                       <rect x="32" y="64" width="12" height="28" stroke="currentColor" strokeWidth="1" />
